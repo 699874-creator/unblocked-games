@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Games Hub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 Games Hub</h1>
+            <p>Play, have fun, and enjoy!</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('fun')">Fun Games</button>
+            <button class="tab-btn" onclick="switchTab('educational')">Educational</button>
+        </div>
+
+        <!-- Fun Games Tab -->
+        <div id="fun-tab" class="tab-content active">
+            <div class="games-grid">
+                <div class="game-card" onclick="openGame('flappy-bird')">
+                    <div class="game-icon">🐦</div>
+                    <h2>Flappy Bird</h2>
+                    <p>Tap to fly and avoid obstacles!</p>
+                    <span class="difficulty">Easy</span>
+                </div>
+
+                <div class="game-card" onclick="openGame('snake')">
+                    <div class="game-icon">🐍</div>
+                    <h2>Snake</h2>
+                    <p>Eat food and grow your snake!</p>
+                    <span class="difficulty">Classic</span>
+                </div>
+
+                <div class="game-card" onclick="openGame('breakout')">
+                    <div class="game-icon">🧱</div>
+                    <h2>Breakout</h2>
+                    <p>Break bricks with your paddle!</p>
+                    <span class="difficulty">Medium</span>
+                </div>
+
+                <div class="game-card" onclick="openGame('2048')">
+                    <div class="game-icon">🔢</div>
+                    <h2>2048</h2>
+                    <p>Slide tiles to reach 2048!</p>
+                    <span class="difficulty">Puzzle</span>
+                </div>
+
+                <div class="game-card" onclick="openGame('pong')">
+                    <div class="game-icon">🏓</div>
+                    <h2>Pong</h2>
+                    <p>Classic paddle game!</p>
+                    <span class="difficulty">Medium</span>
+                </div>
+
+                <div class="game-card" onclick="openGame('asteroid')">
+                    <div class="game-icon">🌠</div>
+                    <h2>Asteroids</h2>
+                    <p>Shoot down falling asteroids!</p>
+                    <span class="difficulty">Hard</span>
+                </div>
+
+                <div class="game-card" onclick="openGame('color-match')">
+                    <div class="game-icon">🎨</div>
+                    <h2>Color Match</h2>
+                    <p>Match colors quickly!</p>
+                    <span class="difficulty">Fast</span>
+                </div>
+
+                <div class="game-card" onclick="openGame('dino-run')">
+                    <div class="game-icon">🦕</div>
+                    <h2>Dino Run</h2>
+                    <p>Jump over obstacles with dino!</p>
+                    <span class="difficulty">Endless</span>
+                </div>
+
+                <div class="game-card" onclick="openGame('tic-tac-toe')">
+                    <div class="game-icon">⭕</div>
+                    <h2>Tic-Tac-Toe</h2>
+                    <p>Two player classic game!</p>
+                    <span class="difficulty">Multiplayer</span>
+                </div>
+
+                <div class="game-card" onclick="openGame('rock-paper-scissors')">
+                    <div class="game-icon">✊</div>
+                    <h2>Rock Paper Scissors</h2>
+                    <p>Battle your opponent!</p>
+                    <span class="difficulty">Multiplayer</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Educational Games Tab -->
+        <div id="educational-tab" class="tab-content">
+            <div class="games-grid">
+                <div class="game-card" onclick="openGame('math-quest')">
+                    <div class="game-icon">🧮</div>
+                    <h2>Math Quest</h2>
+                    <p>Solve math problems to earn points!</p>
+                    <span class="difficulty">Easy to Hard</span>
+                </div>
+
+                <div class="game-card" onclick="openGame('speed-typing')">
+                    <div class="game-icon">⌨️</div>
+                    <h2>Speed Typing</h2>
+                    <p>Test your typing speed and accuracy!</p>
+                    <span class="difficulty">All Levels</span>
+                </div>
+
+                <div class="game-card" onclick="openGame('memory-master')">
+                    <div class="game-icon">🧠</div>
+                    <h2>Memory Master</h2>
+                    <p>Match pairs and boost your memory!</p>
+                    <span class="difficulty">Easy to Hard</span>
+                </div>
+
+                <div class="game-card" onclick="openGame('word-builder')">
+                    <div class="game-icon">📝</div>
+                    <h2>Word Builder</h2>
+                    <p>Form words from scrambled letters!</p>
+                    <span class="difficulty">Intermediate</span>
+                </div>
+
+                <div class="game-card" onclick="openGame('trivia-time')">
+                    <div class="game-icon">❓</div>
+                    <h2>Trivia Time</h2>
+                    <p>Test your general knowledge!</p>
+                    <span class="difficulty">All Levels</span>
+                </div>
+
+                <div class="game-card" onclick="openGame('reaction-rush')">
+                    <div class="game-icon">⚡</div>
+                    <h2>Reaction Rush</h2>
+                    <p>Click fast to test your reflexes!</p>
+                    <span class="difficulty">Fast-paced</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Container -->
+    <div id="game-container" class="hidden">
+        <button class="back-btn" onclick="goBack()">← Back to Menu</button>
+        <div id="game-content"></div>
+    </div>
+
+    <!-- Code Entry Modal -->
+    <div id="code-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Join Multiplayer Game</h2>
+            <p>Choose an option:</p>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 30px 0;">
+                <button class="submit-btn" onclick="createNewGame()" style="padding: 20px; font-size: 1.1em;">
+                    📱 Create New Game
+                    <div style="font-size: 0.8em; margin-top: 5px; opacity: 0.8;">Get a code to share</div>
+                </button>
+                <button class="submit-btn" onclick="showJoinInput()" style="padding: 20px; font-size: 1.1em; background: #4ECDC4;">
+                    🔗 Join with Code
+                    <div style="font-size: 0.8em; margin-top: 5px; opacity: 0.8;">Enter a code to join</div>
+                </button>
+            </div>
+            <div id="join-input-container" style="display: none; margin-top: 20px;">
+                <input type="text" id="join-code-input" placeholder="Enter 4-digit code" maxlength="4" style="padding: 10px; font-size: 1.1em; width: 100%; text-align: center; letter-spacing: 10px; margin-bottom: 10px;">
+                <button class="submit-btn" onclick="joinWithCode()" style="width: 100%; margin-bottom: 10px;">Join Game</button>
+                <button class="submit-btn" onclick="cancelCodeModal()" style="width: 100%; background: #999;">Cancel</button>
+            </div>
+            <div id="game-code-display" style="display: none; text-align: center; margin-top: 20px;">
+                <p style="font-size: 0.9em; opacity: 0.8;">Share this code with your friend:</p>
+                <div style="font-size: 3em; letter-spacing: 10px; font-weight: bold; color: #667eea; margin: 20px 0;" id="display-code"></div>
+                <p style="font-size: 0.9em; opacity: 0.8;">Waiting for player to join...</p>
+                <div id="waiting-spinner" style="text-align: center; margin: 20px 0;">⏳</div>
+                <button class="submit-btn" onclick="cancelCodeModal()" style="background: #999;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="games.js"></script>
+</body>
+</html>
